@@ -78,6 +78,11 @@ textarea{min-height:96px;resize:vertical}
 .info div{background:var(--soft);border-radius:14px;padding:18px 20px}
 .info b{display:block;font:600 18px Oswald,sans-serif;text-transform:uppercase}
 .map{border:0;width:100%;height:300px;border-radius:14px;margin-top:6px}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:22px}
+.rev{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;border-left:4px solid #ffc531}
+.rev .st{color:#ffc531;font-size:18px;letter-spacing:2px}
+.rev q{display:block;margin:10px 0 14px;quotes:"« " " »";color:var(--ink)}
+.rev small{color:var(--mut);font-weight:600}
 footer{background:var(--dark);color:#aab2bd;padding:30px max(5vw,16px);text-align:center;font-size:14px}
 footer b{color:#fff}
 .float{position:fixed;right:16px;bottom:16px;z-index:20;box-shadow:0 8px 24px #0005;border-radius:999px;padding:0 22px}
@@ -143,7 +148,11 @@ footer b{color:#fff}
 <div class="why">
 <div><b>★★★★★ 5,0 / 5</b>Note moyenne sur Google</div>
 <div><b>46 avis</b>Laissés par de vrais clients du garage</div>
-<div><b>Vos avis ici</b>Nous afficherons quelques-uns de vos avis Google, avec votre accord</div>
+<div><b>Avis Google</b>Les avis ci-dessous sont repris de la fiche Google du garage</div>
+</div>
+<div class="revs">
+<div class="rev"><div class="st">★★★★★</div><q>Meilleur garagiste de toute la Belgique 🇧🇪 Honnête, rapide et efficace. Prix très abordable et personne de confiance…</q><small>Aa B. · avis Google</small></div>
+<div class="rev"><div class="st">★★★★★</div><q>Personnel au top ! Marwane s'est très bien occupé de moi, il m'a préparé ma voiture et me l'a passé au contrôle technique, service au top ! Je recommande</q><small>Hicham B. · avis Google</small></div>
 </div>
 <p style="margin-top:22px"><a class="btn red" href="https://www.google.com/maps/search/?api=1&query=Garage+Auto+Services+KR+Rue+Tazieaux+7+Molenbeek" target="_blank" rel="noopener">Voir les avis sur Google</a></p>
 </div></section>
