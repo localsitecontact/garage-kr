@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<script>if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('anim')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Garage Auto Services KR – Garage et mécanique à Molenbeek-Saint-Jean (Bruxelles)</title>
@@ -86,6 +87,23 @@ textarea{min-height:96px;resize:vertical}
 footer{background:var(--dark);color:#aab2bd;padding:30px max(5vw,16px);text-align:center;font-size:14px}
 footer b{color:#fff}
 .float{position:fixed;right:16px;bottom:16px;z-index:20;box-shadow:0 8px 24px #0005;border-radius:999px;padding:0 22px}
+/* Animations légères */
+.btn{transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s,filter .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px #0003;filter:brightness(1.05)}
+.btn:active{transform:scale(.97)}
+.card,.rev,.why div,.info div{transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s}
+.card:hover,.rev:hover,.why div:hover{transform:translateY(-4px);box-shadow:0 14px 30px #11141814}
+.card .ic{display:inline-block;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.card:hover .ic{transform:scale(1.05) rotate(-6deg)}
+h2::after{content:"";display:block;width:56px;height:4px;background:var(--red);border-radius:2px;margin-top:12px;transform-origin:left;transition:transform .9s cubic-bezier(.16,1,.3,1) .2s}
+.anim .ha{animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,.1s)}
+.anim .ha.is-in{animation:none}
+@keyframes rise{from{opacity:0;transform:translateY(24px);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+.anim .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1),box-shadow .3s;transition-delay:var(--d,0s)}
+.anim .rv.is-in{opacity:1;transform:none}
+.anim h2.rv::after{transform:scaleX(0)}
+.anim h2.rv.is-in::after{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.anim .rv{opacity:1;transform:none}.anim h2.rv::after{transform:none}}
 </style>
 </head>
 <body>
@@ -188,6 +206,21 @@ footer b{color:#fff}
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
 var t='Bonjour, demande depuis le site :%0A'+['nom','tel','auto','serv','msg'].map(function(k){return encodeURIComponent(d.get(k)||'')}).join('%0A');
 window.open('https://wa.me/32478018234?text='+t,'_blank');});
+</script>
+<script>
+(function(){var R=document.documentElement;if(!R.classList.contains('anim'))return;
+var h=document.querySelectorAll('.hero .tag,.hero h1,.hero h1+p,.hero .stars,.hero .cta,.hero .panel');
+h.forEach(function(e,i){e.classList.add('ha');e.style.setProperty('--d',(.08+i*.12)+'s');e.addEventListener('animationend',function(){e.classList.add('is-in')},{once:true})});
+var g=['h2','.lead','.note','.card','.ph','.why>div','.rev','form','.info>div','.map','#avis .btn'];
+var els=document.querySelectorAll(g.map(function(x){return 'section '+x}).join(','));
+els.forEach(function(e){var p=e.parentNode,k=0,c=p.children;for(var j=0;j<c.length&&c[j]!==e;j++)if(c[j].classList.contains('rv'))k++;
+e.classList.add('rv');e.style.setProperty('--d',Math.min(k*.1,.5)+'s')});
+function show(e){e.classList.add('is-in');setTimeout(function(){e.classList.remove('rv','is-in');e.style.removeProperty('--d')},1400)}
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){show(x.target);io.unobserve(x.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+els.forEach(function(e){io.observe(e)});
+setTimeout(function(){h.forEach(function(e){e.classList.add('is-in')})},2500);
+window.addEventListener('beforeprint',function(){els.forEach(show)});
+})();
 </script>
 </body>
 </html>
